@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3 uid="uid://cwehww6cywrnd"]
+
+[ext_resource type="Script" uid="uid://dlmikewuggm26" path="res://关卡物体/孵化/MonsterConfig.gd" id="1_yf846"]
+
+[resource]
+script = ExtResource("1_yf846")
+MonsterName = "飞行器"
+metadata/_custom_type_script = "uid://dlmikewuggm26"

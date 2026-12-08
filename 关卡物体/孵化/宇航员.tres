@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="MonsterConfig" format=3 uid="uid://b830itnvju5mx"]
+
+[ext_resource type="Script" uid="uid://dlmikewuggm26" path="res://关卡物体/孵化/MonsterConfig.gd" id="1_fisex"]
+
+[resource]
+script = ExtResource("1_fisex")
+metadata/_custom_type_script = "uid://dlmikewuggm26"

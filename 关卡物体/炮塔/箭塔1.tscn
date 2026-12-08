@@ -1,0 +1,197 @@
+[gd_scene format=3 uid="uid://d03fpo4l0g10i"]
+
+[ext_resource type="PackedScene" uid="uid://cg2g8mjmu0lm5" path="res://关卡物体/子弹/子弹1.tscn" id="1"]
+[ext_resource type="AudioStream" uid="uid://d08apfats8isd" path="res://游戏资源/音效/toy-button-105724_[cut_1sec].mp3" id="2"]
+[ext_resource type="Texture2D" uid="uid://s5kunu2w75d4" path="res://关卡物体/炮塔/1一阶段/未命名作品-1.png" id="2_7ug3i"]
+[ext_resource type="PackedScene" uid="uid://dgn2g44doc1xq" path="res://关卡物体/炮塔/箭塔2.tscn" id="2_132cy"]
+[ext_resource type="Texture2D" uid="uid://boeqc2bd1omyw" path="res://关卡物体/炮塔/鱼骨/未命名作品-2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bcqvj65wdb0ir" path="res://关卡物体/炮塔/1一阶段/未命名作品-2(2).png" id="3_pob3l"]
+[ext_resource type="Texture2D" uid="uid://b7oh5a1hkpl5h" path="res://关卡物体/炮塔/鱼骨/未命名作品-1.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://b8asct8t881v1" path="res://关卡物体/炮塔/1一阶段/未命名作品-3(2).png" id="4_k7fsh"]
+[ext_resource type="Texture2D" uid="uid://dmemxcsp0kvyp" path="res://关卡物体/炮塔/鱼骨/未命名作品-4.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://de7g5w4f60ig4" path="res://关卡物体/炮塔/1一阶段/未命名作品-4(2).png" id="5_dyr84"]
+[ext_resource type="Texture2D" uid="uid://h808f1ay05u8" path="res://关卡物体/炮塔/鱼骨/未命名作品-6.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://r6nvceimjhgb" path="res://关卡物体/炮塔/鱼骨/未命名作品-5.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cftksbavgptjs" path="res://关卡物体/炮塔/鱼骨/未命名作品-3.png" id="12"]
+
+[sub_resource type="GDScript" id="2"]
+script/source = "extends Node2D
+
+@export var Bullet: PackedScene
+@export var NextTowerScene: PackedScene
+@export var UpgradeCost: int = 50
+@export var BulletDamage: float = 2
+@export var BulletSpeed: float = 500
+@export var BulletScale: Vector2 = Vector2(1, 1)
+
+@export var AttackInterval: float = 1.0
+@export var BulletCount: int = 1
+
+var TargetList=[]
+
+@export var initial_facing_angle: float = -90
+
+func _ready():
+	$\"计时器\".stop()
+	$\"计时器\".wait_time = AttackInterval
+	$AnimatedSprite2D.play()
+
+func _on__area_entered(area):
+	TargetList.append(area)
+	$\"计时器\".start()
+	
+func _on__area_exited(area):
+	TargetList.erase(area)
+	
+func _on__timeout():
+	if TargetList.size()>0:
+		ShootTheTarget(TargetList[0].global_position)
+	
+func ShootTheTarget(Target):
+	for i in range(BulletCount):
+
+		var bullet = CreateBullet.CreateBullet(
+			global_position,
+			Target,
+			Bullet
+		)
+
+		if bullet != null:
+			bullet.ATK = BulletDamage
+			bullet.MoveSpeed = BulletSpeed
+			bullet.scale = BulletScale
+	
+	var player = $AudioStreamPlayer
+	if player.stream:
+		player.stream.loop = false
+		player.play()
+		
+func _process(delta):
+	if TargetList.size() > 0:
+		var target_position = TargetList[0].global_position
+		var direction = (target_position - global_position).normalized()
+		var target_angle = direction.angle()
+		rotation = target_angle - deg_to_rad(initial_facing_angle)
+
+func _on_点击区域_input_event(viewport: Node, event: InputEvent, shape_idx: int):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			var menu = get_tree().get_first_node_in_group(\"tower_menu\")
+			
+
+			if menu:
+				var center = $\"点击区域/CollisionShape2D\".global_position
+				menu.show_menu(self,center)
+			if GodOfGame.CurrentBuilder != null:
+				return
+func UpgradeTower():
+	if NextTowerScene == null:
+		return
+	
+	if GodOfGame.EXP < UpgradeCost:
+		return
+	
+	var builder = get_parent()
+	var new_tower = NextTowerScene.instantiate()
+	new_tower.position = position
+	GodOfGame.AlterEXP(-UpgradeCost)
+	queue_free()
+	builder.add_child(new_tower)
+	
+	
+	
+	
+	
+"
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_7ug3i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pob3l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_k7fsh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_dyr84")
+}],
+"loop": true,
+"name": &"1一阶段",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": true,
+"name": &"眼球外星人",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="3"]
+radius = 411.311
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_14u7r"]
+
+[node name="箭塔" type="Node2D" unique_id=2096838975]
+scale = Vector2(0.8, 0.8)
+script = SubResource("2")
+Bullet = ExtResource("1")
+NextTowerScene = ExtResource("2_132cy")
+BulletDamage = 3.0
+BulletSpeed = 400.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151753668]
+position = Vector2(2, -3)
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("1")
+animation = &"1一阶段"
+frame_progress = 0.03916629
+
+[node name="区域" type="Area2D" parent="." unique_id=497579907]
+collision_layer = 4
+
+[node name="CS2D" type="CollisionShape2D" parent="区域" unique_id=92469236]
+scale = Vector2(0.79225814, 0.79225814)
+shape = SubResource("3")
+
+[node name="计时器" type="Timer" parent="." unique_id=1483633152]
+wait_time = 0.5
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=588695659]
+physics_interpolation_mode = 1
+stream = ExtResource("2")
+
+[node name="点击区域" type="Area2D" parent="." unique_id=391744620]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="点击区域" unique_id=1484335597]
+position = Vector2(0.5697835, -22.79134)
+scale = Vector2(6.6773834, 7.969352)
+shape = SubResource("CircleShape2D_14u7r")
+
+[connection signal="area_entered" from="区域" to="." method="_on__area_entered"]
+[connection signal="area_exited" from="区域" to="." method="_on__area_exited"]
+[connection signal="timeout" from="计时器" to="." method="_on__timeout"]
+[connection signal="input_event" from="点击区域" to="." method="_on_点击区域_input_event"]

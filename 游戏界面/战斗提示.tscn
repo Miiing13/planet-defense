@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bu4ua7mw2qu0m"]
+
+[ext_resource type="Script" uid="uid://2wj64yt0k846" path="res://游戏界面/canvas_layer.gd" id="1_6bhtl"]
+[ext_resource type="FontFile" uid="uid://b0wc7pqlgo87w" path="res://游戏资源/字体/RubikMonoOne-Regular.ttf" id="2_tae1v"]
+
+[node name="战斗提示" type="Node2D" unique_id=1160649810]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1801597941]
+script = ExtResource("1_6bhtl")
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1215471965]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MessageLabel" type="Label" parent="CanvasLayer/Control" unique_id=1822317686]
+layout_mode = 0
+offset_top = 232.0
+offset_right = 970.0
+offset_bottom = 320.0
+theme_override_fonts/font = ExtResource("2_tae1v")
+theme_override_font_sizes/font_size = 39
+text = "The Invaders are About to Land"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://hghfap5q4kq6"]
+
+[ext_resource type="Shader" uid="uid://duo23wl1iaw2o" path="res://shader/受击特效.gdshader" id="1_itmdw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btojx"]
+shader = ExtResource("1_itmdw")
+shader_parameter/hit_flash = 1.0
+shader_parameter/flash_color = Color(1, 0.2, 0.2, 1)
+
+[node name="受击特效" type="Node2D" unique_id=530472083]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=985809572]
+material = SubResource("ShaderMaterial_btojx")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -1,0 +1,226 @@
+[gd_scene format=3 uid="uid://by8b5qjog560h"]
+
+[ext_resource type="PackedScene" uid="uid://cguhv3qgt1vro" path="res://关卡物体/子弹/触手aoe.tscn" id="1_8um3y"]
+[ext_resource type="Texture2D" uid="uid://l66tydb4ryg5" path="res://关卡物体/炮塔/触手/未命名作品-1.png" id="10_s0mtn"]
+[ext_resource type="Texture2D" uid="uid://qrmqcanl3vo6" path="res://关卡物体/炮塔/触手/未命名作品-2.png" id="11_rei37"]
+[ext_resource type="Texture2D" uid="uid://ur3urhjbk6oy" path="res://关卡物体/炮塔/触手/未命名作品-3.png" id="12_4bnq1"]
+[ext_resource type="Texture2D" uid="uid://b3jig7mvhjqni" path="res://关卡物体/炮塔/触手/未命名作品-4.png" id="13_ef56b"]
+[ext_resource type="Texture2D" uid="uid://y6fkr174alep" path="res://关卡物体/炮塔/触手/未命名作品-5.png" id="14_pa6tm"]
+[ext_resource type="Texture2D" uid="uid://jotk1x55b7bn" path="res://关卡物体/炮塔/触手/未命名作品-6.png" id="15_ntwlj"]
+[ext_resource type="Texture2D" uid="uid://gktim83v16qf" path="res://关卡物体/炮塔/触手/未命名作品-7.png" id="16_foxeo"]
+[ext_resource type="Texture2D" uid="uid://bdmpn3mhxp2l5" path="res://关卡物体/炮塔/触手/未命名作品-8.png" id="17_31ese"]
+[ext_resource type="Texture2D" uid="uid://batd72qepbp4d" path="res://关卡物体/炮塔/触手/未命名作品-9.png" id="18_7emeu"]
+[ext_resource type="AudioStream" uid="uid://bl1wmh6x4ljm0" path="res://游戏资源/音效/5CF93920-216F-4ed5-BA1A-F81DEBE4C27A(1).mp3" id="19_nh5mn"]
+
+[sub_resource type="GDScript" id="2"]
+script/source = "
+extends Node2D
+
+@export var aoe_effect: PackedScene
+@export var NextTowerScene: PackedScene
+@export var UpgradeCost: int = 50
+
+# AOE 攻击半径
+@export var aoe_radius: float = 200.0
+
+# 每次攻击造成的伤害
+@export var aoe_damage: float = 1.0
+@export var attack_interval: float = 2.0
+@export var AoeScale: Vector2 = Vector2(1, 1)
+
+var TargetList = []
+
+func _ready():
+	$\"计时器\".stop()
+	$\"计时器\".wait_time = attack_interval
+	$AnimatedSprite2D.play()
+	UpdateAOERadius()
+
+
+func _on__area_entered(area):
+	if not TargetList.has(area):
+		TargetList.append(area)
+
+	if not $\"计时器\".is_stopped():
+		return
+	call_deferred(\"AOEAttack\")
+
+	$\"计时器\".start()
+
+
+func _on__area_exited(area):
+	TargetList.erase(area)
+
+	if TargetList.is_empty():
+		$\"计时器\".stop()
+
+
+func _on__timeout():
+	if TargetList.is_empty():
+		$\"计时器\".stop()
+		return
+	AOEAttack()
+
+
+
+
+func AOEAttack():
+	var attacked_targets = []
+
+	# 生成 AOE 攻击特效
+	if aoe_effect:
+		var effect = aoe_effect.instantiate()
+		get_tree().current_scene.add_child(effect)
+		effect.global_position = global_position
+		effect.scale = AoeScale
+
+	# 对攻击范围内的敌人造成伤害
+	for target in TargetList.duplicate():
+		if not is_instance_valid(target):
+			TargetList.erase(target)
+			continue
+
+		var distance = global_position.distance_to(
+			target.global_position
+		)
+
+
+		if distance <= aoe_radius:
+			var enemy = target
+
+# 如果检测到的是 Area2D，尝试获取它的父节点
+			if target is Area2D:
+				enemy = target.get_parent()
+
+# 判断怪物是否拥有受伤函数
+				if enemy.has_method(\"Getdamage\"):
+					enemy.Getdamage(aoe_damage)
+
+
+
+	# 每次攻击只播放一次音效
+	var player = $AudioStreamPlayer
+	if player.stream:
+		player.play()
+
+
+func _on_点击区域_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			var menu = get_tree().get_first_node_in_group(\"tower_menu\")
+
+			if menu:
+				var center = $\"点击区域/CollisionShape2D\".global_position
+				menu.show_menu(self,center)
+			if GodOfGame.CurrentBuilder != null:
+				return
+				
+func UpgradeTower():
+	if NextTowerScene == null:
+		return
+	
+	if GodOfGame.EXP < UpgradeCost:
+		return
+	
+	var builder = get_parent()
+	var new_tower = NextTowerScene.instantiate()
+	new_tower.position = position
+	GodOfGame.AlterEXP(-UpgradeCost)
+	queue_free()
+	builder.add_child(new_tower)
+	
+func UpdateAOERadius():
+	var collision = $\"区域/CS2D\"
+
+	if collision.shape is CircleShape2D:
+		collision.shape.radius = aoe_radius
+"
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_s0mtn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_rei37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_4bnq1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_ef56b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_pa6tm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ntwlj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_foxeo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_31ese")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7emeu")
+}],
+"loop": true,
+"name": &"眼球外星人",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="3"]
+radius = 967.0331
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lonhd"]
+radius = 10.135654
+
+[node name="触手" type="Node2D" unique_id=2096838975]
+scale = Vector2(1.16, 1.16)
+script = SubResource("2")
+aoe_effect = ExtResource("1_8um3y")
+aoe_radius = 1000.0
+aoe_damage = 2.0
+attack_interval = 1.0
+AoeScale = Vector2(1.2, 1.2)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=151753668]
+position = Vector2(0.9999981, -8.999998)
+scale = Vector2(0.9433333, 0.90500003)
+sprite_frames = SubResource("1")
+animation = &"眼球外星人"
+frame_progress = 0.8216673
+metadata/_edit_group_ = true
+
+[node name="区域" type="Area2D" parent="." unique_id=497579907]
+collision_layer = 4
+
+[node name="CS2D" type="CollisionShape2D" parent="区域" unique_id=92469236]
+position = Vector2(1, 0)
+scale = Vector2(0.26674184, 0.26674184)
+shape = SubResource("3")
+
+[node name="计时器" type="Timer" parent="." unique_id=1483633152]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=588695659]
+physics_interpolation_mode = 1
+stream = ExtResource("19_nh5mn")
+pitch_scale = 0.55
+
+[node name="点击区域" type="Area2D" parent="." unique_id=1248740432]
+light_mask = 8
+visibility_layer = 8
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="点击区域" unique_id=1836043049]
+position = Vector2(0, -5.626273)
+scale = Vector2(6.3362365, 6.1606593)
+shape = SubResource("CircleShape2D_lonhd")
+
+[connection signal="area_entered" from="区域" to="." method="_on__area_entered"]
+[connection signal="area_exited" from="区域" to="." method="_on__area_exited"]
+[connection signal="timeout" from="计时器" to="." method="_on__timeout"]
+[connection signal="input_event" from="点击区域" to="." method="_on_点击区域_input_event"]

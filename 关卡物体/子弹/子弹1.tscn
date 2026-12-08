@@ -5,9 +5,9 @@
 [sub_resource type="GDScript" id="1"]
 script/source = "extends Node2D
 
-var MoveSpeed=500
-var TTL=1
-var ATK=2
+@export var MoveSpeed:float=500
+@export var TTL:float=1
+@export var ATK:float=2
 
 func _ready():
 	$\"计时器\".wait_time=TTL

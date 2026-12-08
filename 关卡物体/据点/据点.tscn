@@ -1,26 +1,22 @@
 [gd_scene format=3 uid="uid://bwnlpkgilguq"]
 
 [ext_resource type="Texture2D" uid="uid://de7bgy7wl8ng4" path="res://游戏资源/图片/IMG_2203.PNG" id="1"]
-
-[sub_resource type="GDScript" id="2"]
-script/source = "extends Node2D
-
-func _on_Area2D_area_entered(area):
-	GodOfGame.AlterHP(-5)
-"
+[ext_resource type="Script" uid="uid://ct50j574ddk0m" path="res://关卡物体/障碍物/BuildBlocker.gd" id="2"]
 
 [sub_resource type="RectangleShape2D" id="1"]
 size = Vector2(22, 37)
 
 [node name="据点" type="Node2D" unique_id=1731623459]
+position = Vector2(3.9999998, 0)
 scale = Vector2(1.5982271, 1.5982271)
-script = SubResource("2")
+script = ExtResource("2")
+custom_size = Vector2(58, 100)
 
 [node name="Img2203" type="Sprite2D" parent="." unique_id=1569066009]
 scale = Vector2(0.12, 0.094)
 texture = ExtResource("1")
 region_enabled = true
-region_rect = Rect2(1392.84, 976.479, 421.198, 889.634)
+region_rect = Rect2(1414.9618, 1000.947, 351.38416, 811.26636)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1101874486]
 collision_layer = 8
@@ -28,5 +24,3 @@ collision_layer = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1106504396]
 position = Vector2(-2, -0.5)
 shape = SubResource("1")
-
-[connection signal="area_entered" from="Area2D" to="." method="_on_Area2D_area_entered"]

@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://bshfvhcickjb2"]
+
+[ext_resource type="PackedScene" uid="uid://ox6pyf1rq7sk" path="res://关卡物体/怪物/消灭特效.tscn" id="1_k8eve"]
+[ext_resource type="Texture2D" uid="uid://bggymenjpqr8j" path="res://关卡物体/怪物/游戏素材/未命名作品-1(4).png" id="2_k8eve"]
+[ext_resource type="Texture2D" uid="uid://cob76qxkl8pea" path="res://游戏资源/图片/1c6b6925f1607142007fa1da41dcbc7b.png" id="2_xddqe"]
+[ext_resource type="Texture2D" uid="uid://p7jvmjpuge0x" path="res://关卡物体/怪物/游戏素材/未命名作品-2(4).png" id="3_fjowr"]
+[ext_resource type="Texture2D" uid="uid://bnkwwc5mdw1ah" path="res://关卡物体/怪物/游戏素材/未命名作品-3(4).png" id="4_42jn3"]
+[ext_resource type="Texture2D" uid="uid://bgxaa3o3h2ibj" path="res://关卡物体/怪物/游戏素材/未命名作品-4(4).png" id="5_kogfv"]
+[ext_resource type="Texture2D" uid="uid://ds5lfhs86i0s4" path="res://关卡物体/怪物/游戏素材/未命名作品-5(1).png" id="6_8cj3m"]
+[ext_resource type="Texture2D" uid="uid://cugf00di371dl" path="res://游戏资源/图片/血条2.png" id="7_fjowr"]
+[ext_resource type="Texture2D" uid="uid://cfvdyoldfyydj" path="res://关卡物体/怪物/游戏素材/未命名作品-6(1).png" id="7_yyu81"]
+[ext_resource type="Texture2D" uid="uid://74xru75utsom" path="res://游戏资源/图片/血条.png" id="8_42jn3"]
+[ext_resource type="Texture2D" uid="uid://dkilbhbwp6lyd" path="res://游戏资源/图片/814a33f5ffe0350ce97ca6205f80f199.png" id="10_lhhuc"]
+
+[sub_resource type="GDScript" id="2"]
+script/source = "extends Node2D
+
+var WalkPath
+var CurrentSignIndex
+var MovingSpeed = 30
+var HP = 20
+var MaxHP = 20
+var DropEXP = 20
+var TargetPosition: Vector2
+var HasTarget = false
+var MoveTime: float = 0.0
+var WaveAmplitude = 8.0
+var WaveFrequency = 2.0
+
+@export var BaseDamage: int = 1
+
+@onready var HealthBarNode = $HealthBarContainer/HealthBar/Progress  # 直接引用 TextureHealthBarNode 节点
+@export var 消灭特效: PackedScene
+var IsDead = false
+
+func _ready():
+	$\"动画\".play()
+	# 初始化血条
+	if HealthBarNode:
+		HealthBarNode.min_value = 0
+		HealthBarNode.max_value = MaxHP
+		HealthBarNode.value = HP
+		HealthBarNode.visible = true
+
+func SetTarget(target: Vector2):
+	TargetPosition = target
+	HasTarget = true
+
+func PathSetting(CoordGroup):
+	WalkPath = CoordGroup
+	CurrentSignIndex = 0
+	position = WalkPath[CurrentSignIndex]
+	UpdateHealthBar()
+
+func _physics_process(delta):
+	if IsDead or not HasTarget:
+		return
+
+	MoveTime += delta
+
+	var Direction = (TargetPosition - global_position).normalized()
+
+	# 计算轻微的横向偏移
+	var WaveOffset = Vector2(
+		0,
+		sin(MoveTime * WaveFrequency) * WaveAmplitude
+	)
+
+	# 移动
+	global_position += Direction * MovingSpeed * delta
+	global_position += WaveOffset * delta
+
+	# 判断是否到达据点
+	if global_position.distance_to(TargetPosition) < 15:
+		GodOfGame.AlterHP(-BaseDamage)
+		GodOfGame.BaseTakeDamage()
+		Die(true)
+
+
+func Getdamage(value):
+	# 防止怪物死亡后重复受到伤害、重复生成特效
+	if IsDead:
+		return
+
+	print(\"Monster received damage: \", value)
+	HP -= value
+	UpdateHealthBar()
+
+	if HP <= 0:
+		Die()
+
+
+func Die(escaped := false):
+	IsDead = true
+	GodOfGame.MonsterRemoved()
+	print(\"Monster is dead\")
+
+	# 停止怪物的走路动画
+	$\"动画\".stop()
+
+	# 生成死亡特效
+	if 消灭特效:
+		var 特效 = 消灭特效.instantiate()
+		get_parent().add_child(特效)
+		特效.global_position = global_position
+
+	# 发放经验（漏怪不发放）
+	if not escaped:
+		GodOfGame.AlterEXP(DropEXP)
+
+	# 删除怪物
+	queue_free()
+
+func UpdateHealthBar():
+	print(\"UpdateHealthBar called\")
+	if HealthBarNode:
+		print(\"HealthBarNode value before update: \", HealthBarNode.value)
+		HealthBarNode.value = HP
+		HealthBarNode.max_value = MaxHP
+		print(\"HealthBarNode value after update: \", HealthBarNode.value)
+
+func UpdateHealthBarPosition():
+	if HealthBarNode:
+		# 将血条固定在角色头顶
+		HealthBarNode.position = Vector2(-HealthBarNode.size.x / 10,10)
+"
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(27, 76)
+
+[sub_resource type="SpriteFrames" id="1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_k8eve")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_fjowr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_42jn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_kogfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8cj3m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_yyu81")
+}],
+"loop": true,
+"name": &"走路",
+"speed": 6.0
+}]
+
+[node name="怪物" type="Node2D" unique_id=1622193796]
+position = Vector2(-16, 0)
+script = SubResource("2")
+"消灭特效" = ExtResource("1_k8eve")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2066618162]
+position = Vector2(15, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1144122980]
+position = Vector2(-0.5, -9)
+shape = SubResource("3")
+
+[node name="阴影" type="Sprite2D" parent="." unique_id=1337846220]
+modulate = Color(1, 1, 1, 0.31764707)
+position = Vector2(16, 23.999998)
+scale = Vector2(0.016100306, 0.016774535)
+texture = ExtResource("2_xddqe")
+
+[node name="动画" type="AnimatedSprite2D" parent="." unique_id=37266692]
+position = Vector2(12.390319, -5.420764)
+scale = Vector2(0.29472044, 0.29472044)
+sprite_frames = SubResource("1")
+animation = &"走路"
+flip_h = true
+
+[node name="HealthBarContainer" type="Node2D" parent="." unique_id=1715571525]
+position = Vector2(15, -54)
+
+[node name="HealthBar" type="Control" parent="HealthBarContainer" unique_id=1252500081]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -22.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 26.0
+
+[node name="Progress" type="TextureProgressBar" parent="HealthBarContainer/HealthBar" unique_id=252623687]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 16.0
+offset_right = 995.0
+offset_bottom = 232.0
+scale = Vector2(0.054777373, 0.03018629)
+texture_under = ExtResource("7_fjowr")
+texture_over = ExtResource("10_lhhuc")
+texture_progress = ExtResource("8_42jn3")
+tint_under = Color(0.9882218, 0.9882218, 0.9882218, 1)

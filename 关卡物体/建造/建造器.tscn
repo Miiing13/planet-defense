@@ -1,63 +1,124 @@
 [gd_scene format=3 uid="uid://b720yhrdt3qxl"]
 
-[ext_resource type="Texture2D" uid="uid://cj1duub2628cn" path="res://游戏资源/图片/建造框.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cj1duub2628cn" path="res://游戏资源/图片/建造框1.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://n8wbvqxvdscj" path="res://关卡物体/建造/图片/眼球圆形.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://uuy3ssn3q0av" path="res://游戏资源/图片/建造框2、.png" id="2_8mxuf"]
 [ext_resource type="Texture2D" uid="uid://e4geaconfqyj" path="res://关卡物体/建造/图片/鱼骨箭塔.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://c25pon0yhux1c" path="res://游戏资源/图片/建造框3.png" id="3_hkngw"]
 
 [sub_resource type="GDScript" id="1"]
 script/source = "extends Node2D
 
-var tower1=load(\"res://关卡物体/炮塔/箭塔.tscn\")
-var tower2=load(\"res://关卡物体/炮塔/触手.tscn\")
+var tower1=load(\"res://关卡物体/炮塔/箭塔1.tscn\")
+var tower2=load(\"res://关卡物体/炮塔/触手1.tscn\")
 var tower2Cost=30
 var tower1Cost=40
 var BuildableOrNot=true
+var grid_manager:Node2D
+var cell_coord:Vector2i
 
 func _ready():
 	$\"选单\".visible = false
+	$\"NinePatchRect\".visible = false
+	$\"NinePatchRect/AnimatedSprite2D\".play()
+
+func setup(manager: Node2D, coord: Vector2i) -> void:
+	grid_manager = manager
+	cell_coord = coord
+
+
+# 判断当前建造点能否建造
+func CanBuild() -> bool:
+
+	if not BuildableOrNot:
+		return false
+
+	if grid_manager == null:
+		return false
+
+	return grid_manager.can_build(cell_coord)
+
+func _on_mouse_detector_mouse_entered() -> void:
+	if grid_manager.can_build(cell_coord) and BuildableOrNot and GodOfGame.CurrentBuilder == null:
+		$\"NinePatchRect\".visible = true
 
 
 func _on_NinePatchRect_gui_input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		if BuildableOrNot:
-			$\"选单\".visible = !$\"选单\".visible
+			if GodOfGame.CurrentBuilder == self:
+				$\"选单\".visible = false
+				$\"NinePatchRect\".visible = false
+				GodOfGame.CurrentBuilder = null
+			elif GodOfGame.CurrentBuilder == null:
+				GodOfGame.CurrentBuilder = self
+				$\"选单\".visible = true
+			
+			
+func _on_mouse_detector_mouse_exited() -> void:
+	if GodOfGame.CurrentBuilder != self:
+		$\"NinePatchRect\".visible = false
 
+func _on_塔1_pressed() -> void:
+	if BuildableOrNot and GodOfGame.EXP >= tower1Cost:
+		Build()
+
+
+func _on_塔2_pressed() -> void:
+		if BuildableOrNot and GodOfGame.EXP >= tower2Cost:
+			Build2()
 
 # 建造第一个炮塔
 func Build():
-	if GodOfGame.EXP >= tower1Cost and BuildableOrNot:
-		add_child(tower1.instantiate())
+	if GodOfGame.EXP >= tower1Cost and CanBuild():
+		$TowerContainer.add_child(tower1.instantiate())
 		BuildableOrNot = false
 		$\"选单\".visible = false
 		$\"NinePatchRect\".visible = false
 		GodOfGame.AlterEXP(-tower1Cost)
+		
+		GodOfGame.CurrentBuilder = null
 
-
-# 第一个炮塔按钮
-func _on_1_gui_input(event):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if BuildableOrNot and GodOfGame.EXP >= tower1Cost:
-			Build()
 
 
 # 建造第二个炮塔
 func Build2():
-	if GodOfGame.EXP >= tower2Cost and BuildableOrNot:
-		add_child(tower2.instantiate())
+	if GodOfGame.EXP >= tower2Cost and CanBuild():
+		$TowerContainer.add_child(tower2.instantiate())
 		BuildableOrNot = false
 		$\"选单\".visible = false
+		$\"NinePatchRect\".visible = false
 		GodOfGame.AlterEXP(-tower2Cost)
+		
+		GodOfGame.CurrentBuilder = null
 
 
-# 第二个炮塔按钮
-func _on_塔2_gui_input(event):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		if BuildableOrNot and GodOfGame.EXP >= tower2Cost:
-			Build2()
+
 		
 "
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ry85e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_8mxuf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hkngw")
+}],
+"loop": true,
+"name": &"选框",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q42j2"]
+size = Vector2(104, 106)
+
 [node name="建造器" type="Node2D" unique_id=1988154258]
+scale = Vector2(0.5, 0.5)
 script = SubResource("1")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=605078719]
@@ -66,12 +127,17 @@ offset_top = -54.0
 offset_right = 55.0
 offset_bottom = 52.0
 mouse_filter = 0
-texture = ExtResource("1")
 region_rect = Rect2(23.332642, 25.000328, 250.00003, 253.35486)
 patch_margin_left = 4
 patch_margin_top = 6
 patch_margin_right = 4
 patch_margin_bottom = 7
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="NinePatchRect" unique_id=1283074771]
+position = Vector2(54, 53.999996)
+scale = Vector2(0.41442916, 0.41442916)
+sprite_frames = SubResource("SpriteFrames_ry85e")
+animation = &"选框"
 
 [node name="选单" type="Control" parent="." unique_id=1328369082]
 layout_mode = 3
@@ -80,43 +146,41 @@ offset_left = -54.0
 offset_top = -54.0
 offset_right = -54.0
 offset_bottom = -54.0
+pivot_offset = Vector2(54, 54)
 
-[node name="塔1" type="TextureRect" parent="选单" unique_id=299180155]
+[node name="塔1" type="Button" parent="选单" unique_id=143821516]
 layout_mode = 0
-offset_left = -104.0
-offset_top = 7.0
-offset_right = -74.0
-offset_bottom = 37.0
-scale = Vector2(3, 3)
-texture = ExtResource("3")
+offset_left = -106.0
+offset_top = -5.0
+offset_right = -68.0
+offset_bottom = 33.000004
+scale = Vector2(2.9679952, 2.9679952)
+icon = ExtResource("3")
+flat = true
 
-[node name="Label" type="Label" parent="选单/塔1" unique_id=603451534]
+[node name="塔2" type="Button" parent="选单" unique_id=1607968070]
 layout_mode = 0
-offset_left = -5.333335
-offset_top = -12.333334
-offset_right = 42.666664
-offset_bottom = 10.666668
-scale = Vector2(0.8570998, 0.60748196)
-text = "40EXP"
+offset_left = 109.0
+offset_top = 2.0
+offset_right = 147.0
+offset_bottom = 40.0
+scale = Vector2(2.6266446, 2.6266446)
+icon = ExtResource("2")
+flat = true
 
-[node name="塔2" type="TextureRect" parent="选单" unique_id=1260001282]
-layout_mode = 0
-offset_left = 117.0
-offset_top = 8.0
-offset_right = 151.0
-offset_bottom = 42.0
-scale = Vector2(3, 3)
-texture = ExtResource("2")
+[node name="TowerContainer" type="Node2D" parent="." unique_id=537022082]
 
-[node name="Label2" type="Label" parent="选单/塔2" unique_id=1925835440]
-layout_mode = 0
-offset_left = -4.0
-offset_top = -12.666666
-offset_right = 44.0
-offset_bottom = 10.333336
-scale = Vector2(0.8570998, 0.60748196)
-text = "30EXP"
+[node name="箭塔1" type="Node2D" parent="TowerContainer" unique_id=1835188812]
+
+[node name="MouseDetector" type="Area2D" parent="." unique_id=569664646]
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetector" unique_id=537268937]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_q42j2")
 
 [connection signal="gui_input" from="NinePatchRect" to="." method="_on_NinePatchRect_gui_input"]
-[connection signal="gui_input" from="选单/塔1" to="." method="_on_1_gui_input"]
-[connection signal="gui_input" from="选单/塔2" to="." method="_on_塔2_gui_input"]
+[connection signal="pressed" from="选单/塔1" to="." method="_on_塔1_pressed"]
+[connection signal="pressed" from="选单/塔2" to="." method="_on_塔2_pressed"]
+[connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
+[connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

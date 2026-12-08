@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bdljdx0pdowum"]
+
+[ext_resource type="PackedScene" uid="uid://budxll032wxj8" path="res://游戏资源/模型/未命名.glb" id="1_4i35u"]
+
+[node name="星球" unique_id=1285845850 instance=ExtResource("1_4i35u")]

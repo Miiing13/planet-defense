@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dx0awjlmjrso"]
+
+[ext_resource type="Script" uid="uid://ct50j574ddk0m" path="res://关卡物体/障碍物/BuildBlocker.gd" id="1_ecaav"]
+[ext_resource type="Texture2D" uid="uid://bw1cdh6rih7i0" path="res://游戏资源/图片/关卡ui/枯枝.png" id="1_r8nu2"]
+
+[node name="枯枝" type="Node2D" unique_id=357463844]
+script = ExtResource("1_ecaav")
+custom_size = Vector2(100, 91)
+
+[node name="枯枝" type="Sprite2D" parent="." unique_id=1978416414]
+position = Vector2(-1, 1)
+scale = Vector2(0.32653093, 0.32653093)
+texture = ExtResource("1_r8nu2")

@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://b78qvuqydtjw4"]
 
-[ext_resource type="Texture2D" uid="uid://4sr7v4psfr8o" path="res://游戏资源/图片/IMG_2190.PNG" id="1"]
+[ext_resource type="Texture2D" uid="uid://cuon3vpup0bjh" path="res://游戏资源/图片/关卡ui/背景.png" id="1_w3l4q"]
 [ext_resource type="Texture2D" uid="uid://nucojy6kel8e" path="res://游戏资源/图片/IMG_2189.PNG" id="2"]
+[ext_resource type="Texture2D" uid="uid://debx1qibcsv75" path="res://游戏资源/图片/关卡ui/顶部框.png" id="2_2kw74"]
+[ext_resource type="Texture2D" uid="uid://dcuh8r3skht20" path="res://游戏资源/图片/关卡ui/未命名作品-10(3).png" id="3_185o1"]
+[ext_resource type="Texture2D" uid="uid://o3fkbsvinrbm" path="res://游戏资源/图片/关卡ui/未命名作品-15(1).png" id="4_ok0ed"]
+[ext_resource type="Texture2D" uid="uid://cy7nxqgecns64" path="res://游戏资源/图片/关卡ui/血量框.png" id="5_ok0ed"]
+[ext_resource type="Texture2D" uid="uid://duiwy4a4ptykf" path="res://游戏资源/图片/关卡ui/经验框.png" id="6_5oxx7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w3l4q"]
 texture = ExtResource("2")
@@ -232,8 +237,77 @@ offset_top = -62.0
 offset_right = 3494.0
 offset_bottom = 2418.0
 scale = Vector2(0.296661, 0.270909)
-texture = ExtResource("1")
+texture = ExtResource("1_w3l4q")
 flip_h = true
+
+[node name="顶部框" type="TextureRect" parent="." unique_id=756185625]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0000005
+offset_top = -10.0
+offset_right = 3501.0
+offset_bottom = 2470.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.296661, 0.19090918)
+texture = ExtResource("2_2kw74")
+flip_h = true
+
+[node name="顶部框2" type="TextureRect" parent="." unique_id=511546516]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -19.0
+offset_top = -5.0
+offset_right = 3489.0
+offset_bottom = 2475.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.296661, 0.19090948)
+texture = ExtResource("3_185o1")
+flip_h = true
+
+[node name="顶部框3" type="TextureRect" parent="." unique_id=165248344]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 117.0
+offset_top = -4.9999995
+offset_right = 3625.0
+offset_bottom = 2475.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.20304243, 0.1854171)
+texture = ExtResource("4_ok0ed")
+
+[node name="顶部框4" type="TextureRect" parent="." unique_id=2029197382]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -11.0
+offset_top = -6.0
+offset_right = 3497.0
+offset_bottom = 2474.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.296661, 0.270909)
+texture = ExtResource("5_ok0ed")
+
+[node name="顶部框5" type="TextureRect" parent="." unique_id=1942841771]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -5.000001
+offset_right = 3496.0
+offset_bottom = 2475.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.296661, 0.270909)
+texture = ExtResource("6_5oxx7")
 
 [node name="Layer0" type="TileMapLayer" parent="." unique_id=688792993]
 use_parent_material = true

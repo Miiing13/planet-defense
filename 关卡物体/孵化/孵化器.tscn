@@ -1,27 +1,42 @@
 [gd_scene format=3 uid="uid://cbjj2hg5mgwey"]
 
-[ext_resource type="Texture2D" uid="uid://de7bgy7wl8ng4" path="res://游戏资源/图片/IMG_2203.PNG" id="1"]
-
 [sub_resource type="GDScript" id="1"]
 script/source = "extends Node2D
 
-var monster1=load(\"res://关卡物体/怪物/怪物1.tscn\")
-# 是否已经确认本关所有波次都安排完毕
+
+@export var Base: Node2D
+@export var SpawnX: float = 1200.0
+@export var SpawnMinY: float = 50.0
+@export var SpawnMaxY: float = 750.0
+
+signal SpawnQueueFinished
 var AllWavesScheduled = false
 
-var MonsterList=[{\"Name\":\"宇航员\",\"Scene\":load(\"res://关卡物体/怪物/怪物1.tscn\"),\"Number\":10,\"HatchedNumber\":0,\"IncubationInterval\":1,\"Timer\":Timer.new()},
-				{\"Name\":\"飞行器\",\"Scene\":load(\"res://关卡物体/怪物/怪物1.tscn\"),\"Number\":10,\"HatchedNumber\":0,\"IncubationInterval\":1,\"Timer\":Timer.new()}]
+var MonsterList=[{\"Name\":\"宇航员\",\"Scene\":load(\"res://关卡物体/怪物/宇航员.tscn\"),\"IncubationInterval\":1},
+				{\"Name\":\"飞行器\",\"Scene\":load(\"res://关卡物体/怪物/飞行器.tscn\"),\"IncubationInterval\":1}]
 
 var HatchingOrNot=false
-
+var SpawnTimer: Timer
 var TaskList=[]
 
 func _ready():
-	for i in MonsterList:
-		add_child(i.Timer)
-		i.Timer.connect(\"timeout\", Callable(self, \"HatchingCallback\").bind(i))
+	SpawnTimer = Timer.new()
+	SpawnTimer.one_shot = true
+	add_child(SpawnTimer)
 
-func HatchMonster(Name, Way):
+	SpawnTimer.timeout.connect(HatchingCallback)
+
+func GetRandomSpawnPosition() -> Vector2:
+	return Vector2(
+		SpawnX,
+		randf_range(SpawnMinY, SpawnMaxY)
+	)
+
+func GetBasePosition() -> Vector2:
+	var Base = get_tree().current_scene.get_node(\"据点\")
+	return Base.global_position
+
+func HatchMonster(Name):
 	var Item = GetListItemByName(Name)
 
 	if Item == null:
@@ -30,8 +45,20 @@ func HatchMonster(Name, Way):
 
 	TaskList.append({
 		\"Name\": Name,
-		\"Way\": Way
+		\"Interval\": Item[\"IncubationInterval\"]
 	})
+	if not HatchingOrNot:
+		HatchingOrNot = true
+		StartNextHatching()
+
+func StartNextHatching():
+	if TaskList.is_empty():
+		HatchingOrNot = false
+		SpawnQueueFinished.emit()
+		return
+
+	SpawnTimer.wait_time = TaskList[0][\"Interval\"]
+	SpawnTimer.start()
 
 func GetListItemByName(Name):
 	for Item in MonsterList:
@@ -39,54 +66,26 @@ func GetListItemByName(Name):
 			return Item
 
 
-var PollingInterval=1
-func _physics_process(delta):
-	PollingInterval-=delta
-	if PollingInterval<=0:
-		PollingInterval=1
-		if HatchingOrNot==false and TaskList.size()>0:
-			var Item=GetListItemByName(TaskList[0].Name)
-			Item.Timer.wait_time=Item.IncubationInterval
-			Item.Timer.autostart=true
-			Item.HatchedNumber=0
-			Item.Timer.start()
-			HatchingOrNot=true
 
-
-
-
-func HatchingCallback(Item):
-	# 如果当前任务已经结束，就停止计时
+func HatchingCallback():
 	if TaskList.is_empty():
-		Item[\"Timer\"].stop()
+		HatchingOrNot = false
+		return
+		
+	var Task = TaskList.pop_front()
+	var Item = GetListItemByName(Task[\"Name\"])
+	if Item == null:
+		StartNextHatching()
 		return
 
 	var MonsterSample = Item[\"Scene\"].instantiate()
 	SceneScheduling.CurrentLevel.add_child(MonsterSample)
-	MonsterSample.PathSetting(TaskList[0][\"Way\"])
+	MonsterSample.global_position = GetRandomSpawnPosition()
+	MonsterSample.SetTarget(GetBasePosition())
 
 	# 更新统计
 	GodOfGame.MonsterSpawned()
-	Item[\"HatchedNumber\"] += 1
-
-	# 达到规定数量就结束当前孵化任务
-	if Item[\"HatchedNumber\"] >= Item[\"Number\"]:
-		Item[\"Timer\"].stop()
-		TaskList.remove_at(0)
-		HatchingOrNot = false
-		CheckLevelSpawningFinished()
-
-# 由关卡管理器在最后一波安排完毕后调用
-func FinishSchedulingWaves():
-	AllWavesScheduled = true
-	CheckLevelSpawningFinished()
-
-
-# 检查是否所有孵化任务都已经完成
-func CheckLevelSpawningFinished():
-	if AllWavesScheduled and TaskList.is_empty() and not HatchingOrNot:
-		GodOfGame.FinishSpawning()
-		
+	StartNextHatching()
 		
 		
 		
@@ -100,10 +99,4 @@ func CheckLevelSpawningFinished():
 
 [node name="Incubator" type="Node2D" unique_id=1620518063]
 script = SubResource("1")
-
-[node name="显示" type="Sprite2D" parent="." unique_id=1269781181]
-position = Vector2(5, 1.52588e-05)
-scale = Vector2(0.121831, 0.129795)
-texture = ExtResource("1")
-region_enabled = true
-region_rect = Rect2(24.2009, 20.5003, 1102.48, 782.922)
+SpawnX = 1000.0

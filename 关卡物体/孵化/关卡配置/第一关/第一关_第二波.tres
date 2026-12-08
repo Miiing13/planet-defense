@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="WaveConfig" format=3 uid="uid://dkxvxj0qbhphy"]
+
+[ext_resource type="Script" uid="uid://dlmikewuggm26" path="res://关卡物体/孵化/MonsterConfig.gd" id="1_yjdad"]
+[ext_resource type="Script" uid="uid://ew37kt7byup4" path="res://关卡物体/孵化/WaveConfig.gd" id="2_j6s2b"]
+
+[resource]
+script = ExtResource("2_j6s2b")
+metadata/_custom_type_script = "uid://ew37kt7byup4"

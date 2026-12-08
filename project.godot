@@ -22,6 +22,7 @@ CreateBullet="*res://自动加载/CreateBullet.gd"
 PalyMusic="*res://自动加载/PlayMusic.gd"
 GodOfGame="*res://自动加载/GodOfGame.gd"
 Settings="*res://自动加载/Settings.gd"
+GameProgress="*uid://s5johicsxalx"
 
 [display]
 

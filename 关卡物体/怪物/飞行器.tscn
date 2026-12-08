@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://dy2lnagtq3cqc"]
+
+[ext_resource type="Script" uid="uid://d0wmsec58fror" path="res://关卡物体/怪物/飞行器.gd" id="1_x56e7"]
+[ext_resource type="PackedScene" uid="uid://ox6pyf1rq7sk" path="res://关卡物体/怪物/消灭特效.tscn" id="2_nbebh"]
+[ext_resource type="Texture2D" uid="uid://blq0oudtdsxbx" path="res://游戏资源/图片/小飞行器/dfdd6eb77b4a199055c4f78ad40a303d.png" id="2_xf8xx"]
+[ext_resource type="Texture2D" uid="uid://cugf00di371dl" path="res://游戏资源/图片/血条2.png" id="3_nbebh"]
+[ext_resource type="Texture2D" uid="uid://74xru75utsom" path="res://游戏资源/图片/血条.png" id="4_g40uc"]
+[ext_resource type="Texture2D" uid="uid://dkilbhbwp6lyd" path="res://游戏资源/图片/814a33f5ffe0350ce97ca6205f80f199.png" id="5_nbebh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jx3xa"]
+size = Vector2(57.49217, 58.582867)
+
+[node name="怪物" type="Node2D" unique_id=1496229601]
+script = ExtResource("1_x56e7")
+"消灭特效" = ExtResource("2_nbebh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=184727133]
+position = Vector2(15, 5)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=792384084]
+position = Vector2(-15, -16.999998)
+scale = Vector2(1.4472908, 0.9559108)
+shape = SubResource("RectangleShape2D_jx3xa")
+
+[node name="飞行器" type="Sprite2D" parent="." unique_id=227721908]
+position = Vector2(-4.5474735e-13, 3.0517578e-05)
+scale = Vector2(0.22189195, 0.22189195)
+texture = ExtResource("2_xf8xx")
+flip_h = true
+
+[node name="HealthBarContainer" type="Node2D" parent="." unique_id=1845884619]
+position = Vector2(0, -56)
+
+[node name="HealthBar" type="Control" parent="HealthBarContainer" unique_id=1494201845]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -22.0
+offset_top = -14.0
+offset_right = 18.0
+offset_bottom = 26.0
+
+[node name="Progress" type="TextureProgressBar" parent="HealthBarContainer/HealthBar" unique_id=618520515]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 16.0
+offset_right = 995.0
+offset_bottom = 232.0
+scale = Vector2(0.054777373, 0.03018629)
+texture_under = ExtResource("3_nbebh")
+texture_over = ExtResource("5_nbebh")
+texture_progress = ExtResource("4_g40uc")

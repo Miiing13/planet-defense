@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WaveConfig" format=3 uid="uid://yh3pq08s2ylr"]
+
+[ext_resource type="Script" uid="uid://dlmikewuggm26" path="res://关卡物体/孵化/MonsterConfig.gd" id="1_miihp"]
+[ext_resource type="Script" uid="uid://ew37kt7byup4" path="res://关卡物体/孵化/WaveConfig.gd" id="2_pe7dx"]
+
+[sub_resource type="Resource" id="Resource_miihp"]
+script = ExtResource("1_miihp")
+metadata/_custom_type_script = "uid://dlmikewuggm26"
+
+[sub_resource type="Resource" id="Resource_pe7dx"]
+script = ExtResource("1_miihp")
+MonsterName = "飞行器"
+Number = 15
+metadata/_custom_type_script = "uid://dlmikewuggm26"
+
+[resource]
+script = ExtResource("2_pe7dx")
+Monsters = Array[ExtResource("1_miihp")]([SubResource("Resource_miihp"), SubResource("Resource_pe7dx")])
+metadata/_custom_type_script = "uid://ew37kt7byup4"

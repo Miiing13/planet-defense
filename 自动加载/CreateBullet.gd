@@ -6,6 +6,4 @@ func CreateBullet(BulletCreateCoord,BulletTarget,BulletType):
 	BulletTypeInstance.position=BulletCreateCoord
 	var BulletDirection=BulletTarget-BulletCreateCoord
 	BulletTypeInstance.rotate(Vector2(0,1).angle_to(BulletDirection))
-	
-
-
+	return BulletTypeInstance

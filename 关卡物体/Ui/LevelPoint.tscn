@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://dcx2mv1fwhfx3"]
+
+[ext_resource type="Script" uid="uid://cl6khjsv7jmh5" path="res://关卡物体/Ui/level_point.gd" id="1_r1js2"]
+[ext_resource type="Texture2D" uid="uid://d3efoxdud6s7w" path="res://游戏资源/图片/感叹号ui/背景/1.png" id="1_vb8pm"]
+[ext_resource type="Texture2D" uid="uid://c42ru3pe6w5kp" path="res://游戏资源/图片/感叹号ui/背景/2.png" id="2_r1js2"]
+[ext_resource type="Texture2D" uid="uid://be8buacll0h0s" path="res://游戏资源/图片/感叹号ui/背景/3.png" id="3_edtyt"]
+[ext_resource type="Texture2D" uid="uid://du3p1xjlcqxsr" path="res://游戏资源/图片/感叹号ui/背景/4.png" id="4_2xwyc"]
+[ext_resource type="Texture2D" uid="uid://lps0f54rxhmg" path="res://游戏资源/图片/感叹号ui/背景/5.png" id="5_jp18m"]
+[ext_resource type="Texture2D" uid="uid://di30lmg1ra14r" path="res://游戏资源/图片/感叹号ui/背景/6.png" id="6_weubr"]
+[ext_resource type="Texture2D" uid="uid://c8gmwyosx12th" path="res://游戏资源/图片/感叹号ui/背景/7.png" id="7_6huak"]
+[ext_resource type="Texture2D" uid="uid://bv1qhalaqrshj" path="res://游戏资源/图片/感叹号ui/背景/8.png" id="8_lmrft"]
+[ext_resource type="Texture2D" uid="uid://kbcimi1lpwkx" path="res://游戏资源/图片/感叹号ui/背景/9.png" id="9_3fkn3"]
+[ext_resource type="Texture2D" uid="uid://dnn4mrnxxbvvj" path="res://游戏资源/图片/感叹号ui/背景/10.png" id="10_w8fuh"]
+[ext_resource type="Texture2D" uid="uid://bwpuusa63u58u" path="res://游戏资源/图片/感叹号ui/背景/11.png" id="11_hiwg5"]
+[ext_resource type="Texture2D" uid="uid://cccdiq830u107" path="res://游戏资源/图片/感叹号ui/背景/12.png" id="12_jb74r"]
+[ext_resource type="Texture2D" uid="uid://dyctplpbvdns4" path="res://游戏资源/图片/感叹号ui/背景/13.png" id="13_4i7sx"]
+[ext_resource type="Texture2D" uid="uid://fl1ecyxrlncw" path="res://游戏资源/图片/感叹号ui/背景/14.png" id="14_usvws"]
+[ext_resource type="Texture2D" uid="uid://ci7hxk2gx1ivo" path="res://游戏资源/图片/感叹号ui/背景/15.png" id="15_4vt1u"]
+[ext_resource type="Texture2D" uid="uid://b1ante6h8pufx" path="res://游戏资源/图片/感叹号ui/背景/16.png" id="16_vmdow"]
+[ext_resource type="Texture2D" uid="uid://db2nxvmpwqwjf" path="res://游戏资源/图片/感叹号ui/背景/17.png" id="17_2qaui"]
+[ext_resource type="Texture2D" uid="uid://cjlunyyrefebi" path="res://游戏资源/图片/感叹号ui/背景/18.png" id="18_8kqxt"]
+[ext_resource type="Texture2D" uid="uid://h3rq0mvnrkho" path="res://游戏资源/图片/感叹号ui/背景/19.png" id="19_5ptiw"]
+[ext_resource type="Texture2D" uid="uid://c5hog8kxagl1a" path="res://游戏资源/图片/感叹号ui/背景/20.png" id="20_2n4fn"]
+[ext_resource type="Texture2D" uid="uid://7fck7qkd278n" path="res://游戏资源/图片/感叹号ui/背景/21.png" id="21_vjvkg"]
+[ext_resource type="Texture2D" uid="uid://bncxl0lgjgs7k" path="res://游戏资源/图片/感叹号ui/背景/22.png" id="22_er7kd"]
+[ext_resource type="Texture2D" uid="uid://dxwi7oq8kb4mw" path="res://游戏资源/图片/感叹号ui/背景/23.png" id="23_tyqfi"]
+[ext_resource type="Texture2D" uid="uid://8jjaxn5k4ddf" path="res://游戏资源/图片/感叹号ui/背景/24.png" id="24_umcxn"]
+[ext_resource type="Texture2D" uid="uid://bgckyimcw2art" path="res://游戏资源/图片/感叹号ui/背景/25.png" id="25_mqkqq"]
+[ext_resource type="Texture2D" uid="uid://boj5tu35m6uyq" path="res://游戏资源/图片/感叹号ui/背景/26.png" id="26_30uok"]
+[ext_resource type="Texture2D" uid="uid://j7p07nkycx5" path="res://游戏资源/图片/感叹号ui/背景/27.png" id="27_m45p8"]
+[ext_resource type="Texture2D" uid="uid://nb3nl73fueky" path="res://游戏资源/图片/感叹号ui/背景/28.png" id="28_yvycr"]
+[ext_resource type="Texture2D" uid="uid://ckwcmhh8jb5d4" path="res://游戏资源/图片/感叹号ui/背景/29.png" id="29_27ln8"]
+[ext_resource type="Texture2D" uid="uid://jkpuc4xsr8c1" path="res://游戏资源/图片/感叹号ui/背景/30.png" id="30_oexnn"]
+[ext_resource type="Texture2D" uid="uid://bryfm3br344vm" path="res://游戏资源/图片/感叹号ui/背景/31.png" id="31_hc4po"]
+[ext_resource type="Texture2D" uid="uid://ctvff4hvifh03" path="res://游戏资源/图片/感叹号ui/30.png" id="33_edtyt"]
+[ext_resource type="Texture2D" uid="uid://breh6sue3wra" path="res://游戏资源/图片/感叹号ui/未命名作品-1 2.png" id="34_edtyt"]
+[ext_resource type="Texture2D" uid="uid://chl70puj2fcs4" path="res://游戏资源/图片/感叹号ui/未命名作品-2 2.png" id="35_2xwyc"]
+[ext_resource type="Texture2D" uid="uid://dy4frib13y78j" path="res://游戏资源/图片/感叹号ui/未命名作品-3 2.png" id="36_jp18m"]
+[ext_resource type="Texture2D" uid="uid://cgun2jnpmscq5" path="res://游戏资源/图片/感叹号ui/未命名作品-4 2.png" id="37_weubr"]
+[ext_resource type="Texture2D" uid="uid://b7fsbdrhyr1c5" path="res://游戏资源/图片/感叹号ui/未命名作品-5 2.png" id="38_6huak"]
+[ext_resource type="Texture2D" uid="uid://31mba4mlggx0" path="res://游戏资源/图片/感叹号ui/未命名作品-6 2.png" id="39_lmrft"]
+[ext_resource type="Texture2D" uid="uid://cwn73ioxlytwq" path="res://游戏资源/图片/感叹号ui/未命名作品-7 2.png" id="40_3fkn3"]
+[ext_resource type="Texture2D" uid="uid://coabh4ivkvwvm" path="res://游戏资源/图片/感叹号ui/未命名作品-8 2.png" id="41_w8fuh"]
+[ext_resource type="Texture2D" uid="uid://bgh0kew6gglfc" path="res://游戏资源/图片/感叹号ui/未命名作品-9 2.png" id="42_hiwg5"]
+[ext_resource type="Texture2D" uid="uid://dj36xtei2et13" path="res://游戏资源/图片/感叹号ui/未命名作品-10 2.png" id="43_jb74r"]
+[ext_resource type="Texture2D" uid="uid://c10lwhokrimrr" path="res://游戏资源/图片/感叹号ui/未命名作品-11 2.png" id="44_4i7sx"]
+[ext_resource type="Texture2D" uid="uid://cg0ju2c5m50y0" path="res://游戏资源/图片/感叹号ui/29706166911ce1663388c6306ce859b5.png" id="45_2xwyc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_vayhd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ihghm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vb8pm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_r1js2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_edtyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2xwyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_jp18m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_weubr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_6huak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lmrft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_3fkn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_w8fuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_hiwg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jb74r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_4i7sx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_usvws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_4vt1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_vmdow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_2qaui")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_8kqxt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_5ptiw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_2n4fn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_vjvkg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_er7kd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_tyqfi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_umcxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_mqkqq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_30uok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_m45p8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_yvycr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_27ln8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_oexnn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_hc4po")
+}],
+"loop": false,
+"name": &"ExcalamationBack",
+"speed": 31.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_edtyt")
+}],
+"loop": true,
+"name": &"completed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("34_edtyt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_2xwyc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_jp18m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_weubr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_6huak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_lmrft")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_3fkn3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_w8fuh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_hiwg5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("43_jb74r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_4i7sx")
+}],
+"loop": true,
+"name": &"unlocked",
+"speed": 13.0
+}]
+
+[node name="LevelPoint" type="Node3D" unique_id=1242924084]
+script = ExtResource("1_r1js2")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1721027374]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=367695925]
+transform = Transform3D(10.15595, 0, 0, 0, 7.8568444, 0, 0, 0, 1.525099, -0.11656904, 1.662158, 0)
+shape = SubResource("CapsuleShape3D_vayhd")
+
+[node name="Prompt" type="AnimatedSprite3D" parent="." unique_id=1816295343]
+transform = Transform3D(1, 0, 0, 0, 0.9999961, -0.002792523, 0, 0.002792523, 0.9999961, 0, 0, 0)
+sprite_frames = SubResource("SpriteFrames_ihghm")
+animation = &"unlocked"
+
+[node name="Outline" type="Sprite3D" parent="Prompt" unique_id=640009341]
+texture = ExtResource("45_2xwyc")
+
+[connection signal="mouse_entered" from="Area3D" to="." method="_on_area_3d_mouse_entered"]
+[connection signal="mouse_exited" from="Area3D" to="." method="_on_area_3d_mouse_exited"]

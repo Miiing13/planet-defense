@@ -18,6 +18,25 @@ var SpawnFinished = false
 # 防止重复触发胜利判定
 var VictoryChecking = false
 
+var CurrentBuilder = null
+
+var CurrentCamera: Camera2D
+var RedOverlay: ColorRect
+
+
+func _unhandled_input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+
+			if CurrentBuilder != null:
+
+				var builder = CurrentBuilder
+
+				builder.get_node("选单").visible = false
+				builder.get_node("NinePatchRect").visible = false
+				CurrentBuilder = null
+				
+				
 func AlterHP(value):
 	HP+=value
 	if HP<=0:
@@ -50,7 +69,7 @@ func ResetStats():
 	# 开始新的一关时调用
 func StartLevel(total: int):
 	HP = 20
-	EXP = 100
+	EXP = 1000
 	TotalMonster = total
 	SpawnedMonster = 0
 	AliveMonster = 0
@@ -77,6 +96,15 @@ func MonsterRemoved():
 	AliveMonster = max(0, AliveMonster - 1)
 	CheckVictory()
 
+func RegisterCamera(camera: Camera2D):
+	CurrentCamera = camera
+
+func BaseTakeDamage():
+	if CurrentCamera:
+		CurrentCamera.ShakeScreen()
+
+	if RedOverlay:
+		RedOverlay.RedFlash()
 
 # 检查是否胜利
 func CheckVictory():
@@ -105,6 +133,7 @@ func WaitForVictory() -> void:
 
 	# 等待期间如果据点被摧毁，就不再进入胜利页面
 	if HP > 0 and SpawnFinished and SpawnedMonster >= TotalMonster and AliveMonster == 0:
+		GameProgress.complete_level(SceneScheduling.current_level_id)
 		SceneScheduling.sceneswich("res://游戏界面/胜利界面.tscn")
 	else:
 		VictoryChecking = false

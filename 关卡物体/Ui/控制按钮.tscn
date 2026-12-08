@@ -19,6 +19,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1")
 
@@ -38,6 +40,8 @@ theme_override_constants/separation = 10
 [node name="暂停" type="Button" parent="按钮栏" unique_id=1981282402]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_pressed_color = Color(0.50200796, 0.20704895, 0.20676705, 1)
+theme_override_colors/icon_hover_color = Color(0.93794215, 0.7016886, 0.6875023, 1)
 theme_override_fonts/font = SubResource("1")
 theme_override_font_sizes/font_size = 20
 icon = ExtResource("2_jk3oi")
@@ -46,6 +50,8 @@ flat = true
 [node name="继续" type="Button" parent="按钮栏" unique_id=42718926]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_pressed_color = Color(0.42157003, 0.16810104, 0.16856068, 1)
+theme_override_colors/icon_hover_color = Color(0.93794215, 0.7016886, 0.6875023, 1)
 theme_override_fonts/font = SubResource("1")
 theme_override_font_sizes/font_size = 20
 icon = SubResource("CompressedTexture2D_so62s")
@@ -54,6 +60,8 @@ flat = true
 [node name="返回菜单" type="Button" parent="按钮栏" unique_id=1863053661]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_colors/icon_pressed_color = Color(0.42157003, 0.16810104, 0.16856068, 1)
+theme_override_colors/icon_hover_color = Color(0.93794215, 0.7016886, 0.6875023, 1)
 theme_override_fonts/font = SubResource("1")
 theme_override_font_sizes/font_size = 20
 icon = SubResource("CompressedTexture2D_o1dke")
